@@ -143,7 +143,10 @@ new Entry($typeId, location: Esi::location($flag) ?? Location::Cargo, slot: Esi:
 A flag that is not inside a ship, like `Hangar`, gives `null`; the example
 puts those items in the cargo hold.
 
-Only a ship, structure or container can be a fit's hull. Check
+Only a ship, structure or container can be a fit's hull. A container is a
+type in the Cargo Container (12), Secure Cargo Container (340), Audit Log
+Secure Container (448) or Freight Container (649) group, or in the Deployable
+category (22), like a Mobile Depot or a Mobile Siphon Unit. Check
 `$catalog->typeById($typeId)?->kind->canBeHull()` before you use a type as one.
 
 ## Tests
@@ -151,7 +154,7 @@ Only a ship, structure or container can be a fit's hull. Check
 The test cases live in [esf-format](https://github.com/EVEShipFit/esf-format):
 
 ```
-git clone --branch v1.0 https://github.com/EVEShipFit/esf-format
+git clone --branch v1.3 https://github.com/EVEShipFit/esf-format
 composer install
 uv run --project esf-format/tools esf-test -- php tests/program.php
 composer lint
