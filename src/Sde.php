@@ -16,6 +16,7 @@ final class Sde
     private const CATEGORY_CHARGE = 8;
     private const CATEGORY_DRONE = 18;
     private const CATEGORY_IMPLANT = 20;
+    private const CATEGORY_DEPLOYABLE = 22;
     private const CATEGORY_SUBSYSTEM = 32;
     private const CATEGORY_STRUCTURE = 65;
     private const CATEGORY_STRUCTURE_MODULE = 66;
@@ -44,7 +45,7 @@ final class Sde
         if ($groupId === self::GROUP_SHIP_MODIFIERS) {
             return Kind::Mode;
         }
-        if (in_array($groupId, self::GROUP_CONTAINERS, true)) {
+        if (in_array($groupId, self::GROUP_CONTAINERS, true) || $categoryId === self::CATEGORY_DEPLOYABLE) {
             return Kind::Container;
         }
         if ($groupId === self::GROUP_BOOSTER) {
